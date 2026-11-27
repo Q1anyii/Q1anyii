@@ -1,49 +1,49 @@
 <div align="center">
 
-# Jaden Guo
+# Jaden
 
-**Agent systems · Retrieval engineering · Backend**
+**Agent 系统 · 检索工程 · 后端**
 
-I build LLM-powered systems that can run, be evaluated, and stay maintainable.
+把模型能力做成可运行、可评测、可维护的系统。
 
-[Personal site](https://jaden.mittaai.xyz) · [Mitta Live](https://www.mittaai.xyz) · [Email](mailto:qianyia@outlook.com)
+[个人网站](https://jaden.mittaai.xyz) · [Mitta 在线](https://www.mittaai.xyz) · [邮箱](mailto:qianyia@outlook.com)
 
-**English** · [简体中文](README.zh-CN.md)
+[English](README.en.md) · **简体中文**
 
 </div>
 
 ---
 
-## About
+## 关于
 
-I am a software engineering student based in Nanchang, China. My interest is not just getting a model to answer once, but turning it into a system: explicit control loops, narrow tool contracts, measurable retrieval quality, and a deployment path that survives contact with the public internet.
+我是 Jaden，软件工程在读，坐标南昌。相比让模型偶尔答对一次，我更关心把它变成一个系统：主循环可控、工具契约清晰、检索质量可量、部署后能长期运行。
 
-Most of my work sits between **agent runtime / RAG / MCP tooling** and the backend work required to keep those pieces honest.
+我的工作大多落在 **Agent Runtime / RAG / MCP 工具编排**，以及让这些能力真正落地的后端工程之间。
 
-## Focus
+## 关注方向
 
-- **Agent runtime** — explicit loops, tool registration, streaming events, and session-level concurrency.
-- **Retrieval engineering** — query rewriting, hybrid recall, RRF fusion, reranking, thresholds, and citations.
-- **Evaluation** — retrieval hit rate, answer faithfulness, and LLM-as-judge; build the evaluation set before tuning the prompt.
-- **Delivery** — FastAPI services, Docker, Nginx, TLS, and the last mile from a local prototype to a public URL.
+- **Agent Runtime**：显式主循环、工具注册、流式事件与会话级并发控制。
+- **检索工程**：查询改写、混合召回、RRF 融合、重排、阈值与引用。
+- **评测**：检索命中率、答案忠实度与 LLM-as-judge；先建立评测集，再调 Prompt。
+- **交付**：FastAPI 服务、Docker、Nginx、TLS，以及从本地原型走到公网的最后一段路。
 
-## Projects
+## 项目
 
 [Mitta](https://github.com/Q1anyii/mitta) · [agent-harness](https://github.com/Q1anyii/agent-harness) · [Sorts](https://github.com/Q1anyii/sorts) · [JDScope](https://github.com/Q1anyii/jd-scope)
 
-## Stack
+## 技术栈
 
-- **Languages:** Python, Java, TypeScript, JavaScript
-- **AI / agents:** LangGraph, LangChain, MCP, RAG, Function Calling, mem0, LLM-as-judge
-- **Backend:** FastAPI, Spring Cloud, Nacos, REST, streaming events
-- **Infrastructure:** Docker, Docker Compose, Nginx, Linux, GitHub Actions
+- **语言**：Python、Java、TypeScript、JavaScript
+- **AI / Agent**：LangGraph、LangChain、MCP、RAG、Function Calling、mem0、LLM-as-judge
+- **后端**：FastAPI、Spring Cloud、Nacos、REST、流式事件
+- **基础设施**：Docker、Docker Compose、Nginx、Linux、GitHub Actions
 
-## Contact
+## 联系
 
-- Personal site: [jaden.mittaai.xyz](https://jaden.mittaai.xyz)
-- Email: [qianyia@outlook.com](mailto:qianyia@outlook.com)
-- GitHub: [@Q1anyii](https://github.com/Q1anyii)
+- 个人网站：[jaden.mittaai.xyz](https://jaden.mittaai.xyz)
+- 邮箱：[qianyia@outlook.com](mailto:qianyia@outlook.com)
+- GitHub：[@Q1anyii](https://github.com/Q1anyii)
 
 ---
 
-<sub>Personal site built by hand: HTML, CSS and JavaScript. No analytics, no third-party tracking.</sub>
+<sub>个人网站为手写 HTML / CSS / JavaScript，无统计脚本、无第三方追踪。</sub>
