@@ -2,9 +2,9 @@
 
 # Jaden Guo
 
-**Agent systems · Retrieval engineering · Backend**
+**Backend engineering · Agent systems**
 
-I build LLM-powered systems that can run, be evaluated, and stay maintainable.
+Make the service solid first; then let the model do real work.
 
 [Personal site](https://jaden.mittaai.xyz) · [Mitta Live](https://www.mittaai.xyz) · [Email](mailto:qianyia@outlook.com)
 
@@ -16,16 +16,18 @@ I build LLM-powered systems that can run, be evaluated, and stay maintainable.
 
 ## About
 
-I am a software engineering student based in Nanchang, China. My interest is not just getting a model to answer once, but turning it into a system: explicit control loops, narrow tool contracts, measurable retrieval quality, and a deployment path that survives contact with the public internet.
+I am a software engineering student based in Nanchang, China. My work is not only in the agent loop, but also in the service layer behind it: API boundaries, state consistency, concurrency, caching, and deployment.
 
-Most of my work sits between **agent runtime / RAG / MCP tooling** and the backend work required to keep those pieces honest.
+Mitta and Sorts are my two main projects: a Python / FastAPI AI service and a Java / Spring Cloud microservice system. They let me treat **backend engineering** and **agent capability** as one problem: the service has to be stable, maintainable, and shippable; the model is only one layer of it.
 
-## Focus
+## Engineering
 
-- **Agent runtime** — explicit loops, tool registration, streaming events, and session-level concurrency.
-- **Retrieval engineering** — query rewriting, hybrid recall, RRF fusion, reranking, thresholds, and citations.
-- **Evaluation** — retrieval hit rate, answer faithfulness, and LLM-as-judge; build the evaluation set before tuning the prompt.
-- **Delivery** — FastAPI services, Docker, Nginx, TLS, and the last mile from a local prototype to a public URL.
+- **Microservices & gateway (Sorts)** — Spring Cloud Gateway, Nacos, and OpenFeign; database-per-service with contract-only cross-service calls. The gateway owns JWT verification and Redis token-bucket rate limiting, and strips forged identity headers at the edge.
+- **Consistency & concurrency (Sorts / Mitta)** — JWT access/refresh tokens with immediate logout invalidation; Redisson locks plus conditional updates to prevent over-deduction, with refunds on failure; state machines, notifications, and reports made idempotent on business keys.
+- **APIs & streaming (Mitta)** — FastAPI REST and SSE; events are persisted in Redis with sequence numbers and can be replayed after a reconnect via `after=<seq>`; chat requests are de-duplicated with Redis SETNX.
+- **Data & caching (Mitta / Sorts)** — MySQL, PostgreSQL, and Redis; private databases per service, separate storage paths for checkpoints and long-term memory; cache entries managed by business key and TTL, with degradation on failure.
+- **Delivery (Mitta / Sorts)** — Docker Compose, Nginx with buffering disabled for SSE, TLS, GitHub Actions, and health checks; the same configuration carries from local to public deployment.
+- **Agents & retrieval (Mitta / agent-harness)** — LangGraph main graph, a five-stage RAG path (rewrite / hybrid recall / RRF / rerank / threshold), MCP tooling, and evaluation.
 
 ## Projects
 
@@ -33,9 +35,10 @@ Most of my work sits between **agent runtime / RAG / MCP tooling** and the backe
 
 ## Stack
 
-- **Languages:** Python, Java, TypeScript, JavaScript
-- **AI / agents:** LangGraph, LangChain, MCP, RAG, Function Calling, mem0, LLM-as-judge
-- **Backend:** FastAPI, Spring Cloud, Nacos, REST, streaming events
+- **Languages:** Java, Python, TypeScript, JavaScript
+- **Backend:** Spring Boot, Spring Cloud, Nacos, OpenFeign, MyBatis-Plus, FastAPI, REST, SSE
+- **Data & middleware:** MySQL, PostgreSQL, Redis, Redisson
+- **AI / agents:** LangGraph, LangChain, MCP, RAG, Function Calling, LLM-as-judge
 - **Infrastructure:** Docker, Docker Compose, Nginx, Linux, GitHub Actions
 
 ## Contact
